@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Small CLI over the Mission Control client: list-trains, run, status."""
+import argparse
+import json
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "server"))
+import mc_client  # noqa: E402
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="mission-control")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("list-trains", help="list available trains")
+    r = sub.add_parser("run", help="start a mission, or a train with --train")
+    r.add_argument("text")
+    r.add_argument("--train", help="train name")
+    r.add_argument("--intelligence")
+    s = sub.add_parser("status", help="status of a run")
+    s.add_argument("run_id")
+    a = ap.parse_args(argv)
+    try:
+        c = mc_client.Client()
+        if a.cmd == "list-trains":
+            out = c.trains_list()
+        elif a.cmd == "run":
+            out = c.train_run(a.train, a.text) if a.train else c.mission_run(
+                a.text, a.intelligence)
+        else:
+            out = c.run_status(a.run_id)
+    except mc_client.McError as e:
+        print("error: %s" % e, file=sys.stderr)
+        return 1
+    print(json.dumps(out, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

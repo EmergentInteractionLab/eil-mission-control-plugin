@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "mission-control": {
+      "command": "python3",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/server/mission_control_server.py"]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "eil-mission-control-marketplace",
+  "owner": {
+    "name": "Laura Serna Gaviria"
+  },
+  "plugins": [
+    {
+      "name": "eil-mission-control",
+      "source": "./eil-mission-control",
+      "description": "Client for the Mission Control orchestrator HTTP API: start missions, trains and sweeps, poll runs, read findings, and record human decisions."
+    }
+  ],
+  "description": "Plugins by Laura Serna Gaviria for agent workflows."
+}
