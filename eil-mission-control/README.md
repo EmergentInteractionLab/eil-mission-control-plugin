@@ -9,9 +9,7 @@ German version: [README.de.md](README.de.md).
 
 ## Install
 
-```
-/plugin install eil-mission-control --marketplace EmergentInteractionLab/eil-mission-control-plugin
-```
+In Claude Code: `/plugin install eil-mission-control --marketplace EmergentInteractionLab/eil-mission-control-plugin`
 
 Older Claude Code versions (before 2.1.275):
 
@@ -52,9 +50,8 @@ from these options. As a fallback it also reads `MISSION_CONTROL_URL` and
 
 Runs are asynchronous: a start call returns a run id, then poll run_status
 with pauses. run_decision records approve or reject and must only be called
-after the human explicitly confirmed it; the call
-then carries `confirmed_by_user: true`, and the server-side tool refuses it
-without that flag.
+after the human explicitly confirmed it. The call then carries
+`confirmed_by_user: true`, and the tool refuses it without that flag.
 
 ## CLI
 

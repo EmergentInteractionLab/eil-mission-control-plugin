@@ -7,9 +7,7 @@ German version: [`eil-mission-control/README.de.md`](eil-mission-control/README.
 
 Install:
 
-```
-/plugin install eil-mission-control --marketplace EmergentInteractionLab/eil-mission-control-plugin
-```
+In Claude Code: `/plugin install eil-mission-control --marketplace EmergentInteractionLab/eil-mission-control-plugin`
 
 Older Claude Code versions (before 2.1.275):
 

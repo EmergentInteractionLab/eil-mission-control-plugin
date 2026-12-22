@@ -9,9 +9,7 @@ English version: [README.md](README.md).
 
 ## Installation
 
-```
-/plugin install eil-mission-control --marketplace EmergentInteractionLab/eil-mission-control-plugin
-```
+In Claude Code: `/plugin install eil-mission-control --marketplace EmergentInteractionLab/eil-mission-control-plugin`
 
 Ältere Claude-Code-Versionen (vor 2.1.275):
 
@@ -54,8 +52,9 @@ Fehlertexten.
 
 Läufe sind asynchron: Ein Startaufruf liefert eine Lauf-ID, danach run_status
 mit Pausen abfragen. run_decision hält Freigabe oder Ablehnung fest und darf
-erst aufgerufen werden, nachdem der Mensch sie ausdrücklich bestätigt hat; der Aufruf trägt dann
-`confirmed_by_user: true`, ohne diese Angabe lehnt das Werkzeug ab.
+erst aufgerufen werden, nachdem der Mensch sie ausdrücklich bestätigt hat.
+Der Aufruf trägt dann `confirmed_by_user: true`, ohne diese Angabe lehnt das
+Werkzeug ab.
 
 ## Kommandozeile
 
